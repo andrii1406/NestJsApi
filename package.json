@@ -3,6 +3,8 @@
   "version": "0.0.1",
   "overrides": {
     "tar": "8.1.7",
+    "glob": "14.0.6",
+    "minimatch": "11.0.12",
     "@nestjs/cli": {
       "minimatch": "11.0.12"
     },
@@ -33,7 +35,7 @@
     "@nestjs/core": "^12.0.0",
     "@nestjs/platform-express": "^12.0.0",
     "@nestjs/typeorm": "^12.0.0",
-    "hbs": "^4.2.0",
+    "handlebars": "^4.7.10",
     "reflect-metadata": "^0.1.13",
     "rxjs": "^7.8.1",
     "sqlite3": "^6.0.1",
@@ -47,8 +49,8 @@
     "@types/jest": "^30.0.0",
     "@types/node": "^20.3.1",
     "@types/supertest": "^2.0.12",
-    "@typescript-eslint/eslint-plugin": "^5.59.11",
-    "@typescript-eslint/parser": "^5.59.11",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "eslint": "8.57.1",
     "eslint-config-prettier": "^8.8.0",
     "eslint-plugin-prettier": "^5.5.7",
@@ -70,8 +72,20 @@
     ],
     "rootDir": "src",
     "testRegex": ".*\\.spec\\.ts$",
+    "extensionsToTreatAsEsm": [
+      ".ts"
+    ],
     "transform": {
-      "^.+\\.(t|j)s$": "ts-jest"
+      "^.+\\.ts$": [
+        "ts-jest",
+        {
+          "useESM": true,
+          "tsconfig": "tsconfig.spec.json"
+        }
+      ]
+    },
+    "moduleNameMapper": {
+      "^(\\.{1,2}/.*)\\.js$": "$1"
     },
     "collectCoverageFrom": [
       "**/*.(t|j)s"

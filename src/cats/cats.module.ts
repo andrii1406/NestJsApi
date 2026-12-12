@@ -8,6 +8,6 @@ import { CatsMapper } from './mapper/cats.mapper';
 @Module({
   imports: [TypeOrmModule.forFeature([CatsModel])],
   controllers: [CatsController],
-  providers: [CatsService, CatsMapper]
+  providers: [CatsService, CatsMapper],
 })
 export class CatsModule {}
