@@ -1,3 +1,4 @@
+
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -13,8 +14,8 @@ import { CatsMapper } from './cats/mapper/cats.mapper';
       database: 'db.sqlite',
       synchronize: true,
       autoLoadEntities: true,
-    }), 
-    CatsModule
+    }),
+    CatsModule,
   ],
   controllers: [AppController],
   providers: [AppService, CatsService, CatsMapper],
